@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12">
+<title>PLAYER TRADE — игровая торговая площадка</title>
+<style>
+:root{--bg:#090b12;--panel:#111522;--panel2:#171d2d;--line:#252d40;--txt:#f4f6fb;--muted:#929bb0;--accent:#8b5cf6;--green:#32d296;--red:#ff647c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#29204d 0,transparent 38%),var(--bg);color:var(--txt);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;color:white;background:var(--accent);padding:11px 16px;border-radius:12px;font-weight:700}button.secondary{background:var(--panel2);border:1px solid var(--line)}button:hover{filter:brightness(1.12)}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}.top{border-bottom:1px solid #ffffff12;background:#090b12dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:950;letter-spacing:1.5px;font-size:20px}.brand span{color:#a78bfa}.navlinks{display:flex;gap:8px;align-items:center}.navlinks button{background:transparent;color:var(--muted);padding:9px 12px}.navlinks button.active{color:white;background:var(--panel2)}.hero{padding:54px 0 34px;display:grid;grid-template-columns:1.4fr .8fr;gap:25px;align-items:center}.eyebrow{color:#b69cff;font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.02;margin:12px 0}.hero p{color:var(--muted);max-width:580px}.hero-card{background:linear-gradient(145deg,#211b3c,#111522 70%);border:1px solid #ffffff16;border-radius:22px;padding:24px}.stat{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #ffffff12}.stat:last-child{border:0}.stat b{font-size:20px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.field{background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px 14px;min-width:0}.search{flex:1;min-width:200px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.sectionhead h2{margin:0;font-size:25px}.muted{color:var(--muted)}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--panel);cursor:pointer}.chip.on{background:#302451;border-color:#7451bd;color:#fff}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.item{background:linear-gradient(160deg,#151b2a,#101420);border:1px solid var(--line);border-radius:18px;overflow:hidden}.art{height:130px;display:grid;place-items:center;font-size:45px;background:linear-gradient(135deg,#25204a,#17283a)}.itembody{padding:16px}.tag{font-size:11px;color:#c4b5fd;background:#302451;padding:4px 8px;border-radius:7px}.item h3{margin:12px 0 4px;font-size:17px}.price{font-size:23px;font-weight:900;margin:13px 0}.price small{font-size:12px;color:var(--muted);font-weight:500}.itemfoot{display:flex;justify-content:space-between;align-items:center;gap:8px}.seller{font-size:12px;color:var(--muted)}.empty{padding:35px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted)}.page{display:none;padding-bottom:60px}.page.active{display:block}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:22px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid .full{grid-column:1/-1}label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}input,select,textarea{width:100%}textarea{min-height:90px;resize:vertical}.notice{font-size:12px;color:var(--muted);margin-top:12px}.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#242b3d;padding:12px 18px;border:1px solid #ffffff20;border-radius:12px;display:none;z-index:10}.pill{border:1px solid #315d50;color:#6ee7b7;border-radius:99px;padding:4px 9px;font-size:11px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:35px}.grid{grid-template-columns:repeat(2,1fr)}.navlinks button{font-size:12px;padding:8px}.brand{font-size:17px}}
+@media(max-width:540px){.wrap{padding:0 14px}.nav{height:auto;min-height:65px;flex-wrap:wrap;padding:10px 0}.navlinks{width:100%;justify-content:space-between;overflow:auto}.navlinks button{white-space:nowrap}.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.hero-card{padding:18px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+ <div class="brand">PLAYER <span>TRADE</span></div>
+ <div class="navlinks">
+  <button class="active" data-page="market">Маркет</button><button data-page="sell">Продать</button><button data-page="profile">Профиль</button><button data-page="admin">Админ</button>
+ </div>
+</div></header>
+<main class="wrap">
+<section id="market" class="page active">
+ <div class="hero"><div><div class="eyebrow">GAME ITEMS • ACCOUNTS • TRADING</div><h1>Торгуй игровым.<br><span style="color:#a78bfa">Играй по-крупному.</span></h1><p>PLAYER TRADE — площадка для покупки и продажи игровых аккаунтов, предметов и услуг. Просто находи нужное и связывайся с продавцом.</p><button onclick="showPage('sell')">＋ Разместить объявление</button></div>
+ <div class="hero-card"><div class="eyebrow">PLAYER TRADE / УСЛОВИЯ</div><div class="stat"><span class="muted">Комиссия площадки</span><b>5%</b></div><div class="stat"><span class="muted">Поддерживаемые валюты</span><b>PLN · UAH</b></div><div class="stat"><span class="muted">Статус</span><span class="pill">Демо-прототип</span></div></div></div>
+ <div class="sectionhead"><div><div class="eyebrow">ВЫБИРАЙ И ПОКУПАЙ</div><h2>Свежие объявления</h2></div><span class="muted" id="count"></span></div>
+ <div class="toolbar"><input id="search" class="field search" placeholder="Поиск по названию..." oninput="render()"><select id="gameFilter" class="field" onchange="render()"><option value="">Все игры</option><option>Free Fire</option><option>PUBG Mobile</option><option>Fortnite</option><option>Другие</option></select><select id="currencyFilter" class="field" onchange="render()"><option value="">PLN и UAH</option><option>PLN</option><option>UAH</option></select></div>
+ <div class="grid" id="listings"></div>
+ <p class="notice">Важно: сейчас это демонстрационный интерфейс. Оплата, гарант-сделка, чат и реальные переводы ещё не подключены.</p>
+</section>
+<section id="sell" class="page">
+ <div class="sectionhead"><div><div class="eyebrow">СТАНЬ ПРОДАВЦОМ</div><h2>Новое объявление</h2></div></div>
+ <div class="panel"><form id="listingForm"><div class="formgrid">
+  <div><label>Игра</label><select class="field" name="game" required><option value="">Выбери игру</option><option>Free Fire</option><option>PUBG Mobile</option><option>Fortnite</option><option>Другие</option></select></div>
+  <div><label>Категория</label><select class="field" name="category"><option>Аккаунт</option><option>Предмет</option><option>Услуга</option></select></div>
+  <div class="full"><label>Название объявления</label><input class="field" name="title" placeholder="Например: Аккаунт Free Fire с редкими скинами" required maxlength="70"></div>
+  <div><label>Цена</label><input class="field" name="price" type="number" min="1" step="0.01" placeholder="100" required></div>
+  <div><label>Валюта</label><select class="field" name="currency"><option>PLN</option><option>UAH</option></select></div>
+  <div><label>Ваш Telegram @username</label><input class="field" name="telegram" placeholder="@username" required></div>
+  <div><label>Контакт / игровой ID (необязательно)</label><input class="field" name="contact" placeholder="ID или дополнительный контакт"></div>
+  <div class="full"><label>Описание</label><textarea class="field" name="description" placeholder="Опиши товар, состояние и важные детали..."></textarea></div>
+ </div><p class="notice">Комиссия площадки — 5%. В этом прототипе она отображается для расчёта, но фактически не списывается.</p><button type="submit">Опубликовать объявление</button></form></div>
+</section>
+<section id="profile" class="page"><div class="sectionhead"><div><div class="eyebrow">ТВОЯ УЧЁТНАЯ ЗАПИСЬ</div><h2>Профиль продавца</h2></div></div><div class="panel"><h3>Мои объявления</h3><div id="myListings" class="muted">Пока нет объявлений.</div><p class="notice">Профиль пока работает локально на этом устройстве. Регистрация и синхронизация с сервером будут следующим этапом.</p></div></section>
+<section id="admin" class="page"><div class="sectionhead"><div><div class="eyebrow">УПРАВЛЕНИЕ ПЛОЩАДКОЙ</div><h2>Панель администратора</h2></div></div><div class="panel"><div class="stat"><span class="muted">Всего объявлений в демо</span><b id="adminCount">0</b></div><div class="stat"><span class="muted">Комиссия по правилам</span><b>5%</b></div><div class="stat"><span class="muted">Оплаты / выплаты</span><b>Не подключены</b></div><p class="notice">Это открытый макет панели, не защищённый админ-вход. Не используй его для управления реальными сделками.</p></div></section>
+</main>
+<footer class="footer"><div class="wrap">© 2026 PLAYER TRADE · PLN / UAH · Комиссия 5% · Демонстрационная версия</div></footer><div class="toast" id="toast"></div>
+<script>
+const seed=[
+ {id:1,game:"Free Fire",category:"Аккаунт",title:"Free Fire — аккаунт с редкими скинами",price:180,currency:"PLN",telegram:"@seller_demo",description:"Демо-объявление. Подробности уточняйте у продавца.",owner:"demo"},
+ {id:2,game:"PUBG Mobile",category:"Аккаунт",title:"PUBG Mobile — прокачанный аккаунт",price:450,currency:"UAH",telegram:"@player_demo",description:"Демо-объявление для примера каталога.",owner:"demo"},
+ {id:3,game:"Free Fire",category:"Предмет",title:"Игровой предмет / набор",price:75,currency:"PLN",telegram:"@trade_demo",description:"Демо-объявление. Сделки пока не проводятся.",owner:"demo"}
+];
+let items=JSON.parse(localStorage.getItem("pt_items")||"null")||seed;
+let mine=JSON.parse(localStorage.getItem("pt_mine")||"[]");
+function save(){localStorage.setItem("pt_items",JSON.stringify(items));localStorage.setItem("pt_mine",JSON.stringify(mine))}
+function showPage(p){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===p));document.querySelectorAll(".navlinks button").forEach(x=>x.classList.toggle("active",x.dataset.page===p));if(p==="profile")renderMine();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){let q=document.getElementById("search").value.toLowerCase(),g=document.getElementById("gameFilter").value,c=document.getElementById("currencyFilter").value;let a=items.filter(x=>(!q||x.title.toLowerCase().includes(q))&&(!g||x.game===g)&&(!c||x.currency===c));document.getElementById("count").textContent=a.length+" объяв.";document.getElementById("adminCount").textContent=items.length;document.getElementById("listings").innerHTML=a.length?a.map(x=>`<article class="item"><div class="art">${x.game==="Free Fire"?"🔥":x.game==="PUBG Mobile"?"🎯":x.game==="Fortnite"?"🛡️":"🎮"}</div><div class="itembody"><span class="tag">${esc(x.game)} · ${esc(x.category)}</span><h3>${esc(x.title)}</h3><div class="seller">Продавец: ${esc(x.telegram)}</div><div class="price">${Number(x.price).toLocaleString("ru-RU")} ${esc(x.currency)} <small>· комиссия 5%</small></div><div class="itemfoot"><span class="seller">После комиссии: ${(Number(x.price)*.95).toFixed(2)} ${esc(x.currency)}</span><button onclick="contact('${esc(x.telegram)}')">Связаться</button></div></div></article>`).join(""):'<div class="empty" style="grid-column:1/-1">Ничего не найдено. Попробуй изменить фильтры.</div>'}
+function contact(t){toast("Контакт продавца: "+t+" · реальные сделки пока отключены")}
+function toast(s){let e=document.getElementById("toast");e.textContent=s;e.style.display="block";setTimeout(()=>e.style.display="none",3200)}
+document.getElementById("listingForm").addEventListener("submit",e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));let x={...d,id:Date.now(),price:Number(d.price),owner:"me"};items.unshift(x);mine.unshift(x.id);save();e.target.reset();toast("Объявление добавлено в демо-каталог");showPage("market");render()});
+function renderMine(){let a=items.filter(x=>mine.includes(x.id));document.getElementById("myListings").innerHTML=a.length?a.map(x=>`<p><b>${esc(x.title)}</b> — ${x.price} ${esc(x.currency)}</p>`).join(""):"Пока нет объявлений."}
+render();
+</script>
+</body></html>
